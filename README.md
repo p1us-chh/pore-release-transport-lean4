@@ -1,7 +1,11 @@
 # Variance-Optimal Reversible Adsorption in Pore Networks
 
 <!-- zenodo:begin -->
-[Software release v1.0.0](https://github.com/p1us-chh/pore-release-transport-lean4/releases/tag/v1.0.0)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25830199-2878B5)](https://doi.org/10.5281/zenodo.25830199)
+
+[Archived software and manuscript](https://doi.org/10.5281/zenodo.25830199) · [Release v1.0.0](https://github.com/p1us-chh/pore-release-transport-lean4/releases/tag/v1.0.0)
+
+The archived PDF identifies the release by version. The PDF on the main branch cites its assigned Zenodo DOI. Both use the same proofs and checks.
 <!-- zenodo:end -->
 
 [Manuscript](Paper/Manuscript.pdf) · [LaTeX](Paper/Manuscript.tex) · [Module index](Formal/INDEX.json) · [GitHub](https://github.com/p1us-chh/pore-release-transport-lean4)
