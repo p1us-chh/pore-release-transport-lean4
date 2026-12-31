@@ -1,0 +1,13 @@
+name = "math_lottery"
+version = "0.1.0"
+defaultTargets = ["MathLottery"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MathLottery"
+srcDir = "lean"
+roots = ["PoreCriterion.Defs", "PoreCriterion.Target", "PoreCriterion.Proof", "PorePath.Defs", "PorePath.Target", "PorePath.Proof", "PoreLimit.Defs", "PoreLimit.SanityCheck", "PoreLimit.Target", "PoreLimit.Proof"]

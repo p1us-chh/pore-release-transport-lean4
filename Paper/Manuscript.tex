@@ -1,0 +1,1180 @@
+\documentclass[a5paper, 10pt]{article}
+
+
+\usepackage{cite, amsmath, amssymb, booktabs, lastpage, graphicx, float}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{geometry}
+\geometry{margin=1.5cm,a5paper,twoside,inner=2cm}
+
+\usepackage{setspace}
+
+
+\usepackage{amsthm}
+
+%\usepackage[
+%			type={CC},
+%			modifier={by},
+%			version={4.0},
+%			imagewidth=5em,
+%			imagedistance=5em,
+%			]{doclicense}
+%
+%\makeatletter
+%	\def\blfootnote{\gdef\@thefnmark{}\@footnotetext}
+%\makeatother
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary}{Corollary}
+\renewcommand{\qedsymbol}{\rule{.7em}{.7em}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+\newtheorem{case}{Case}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+%% Changing the title, author, etc.
+\usepackage{graphicx}
+\makeatletter
+\renewcommand{\maketitle}{
+	\begin{center}
+    \rule[.2em]{\textwidth}{0.353mm}
+		\begin{minipage}[m]{0.35\textwidth}
+			{\scriptsize
+				\begin{center}
+					\textsf{\textbf{\huge MATCH}\\
+						\textit{Communications in Mathematical\\
+							and in Computer Chemistry}
+					}
+			\end{center}}
+		\end{minipage}\hfill
+		\begin{minipage}[m]{0.65\textwidth}
+			\begin{flushright}
+				\baselineskip=10px
+				{\scriptsize\sffamily{\itshape  MATCH Commun. Math. Comput. Chem.}
+				\textbf{\vol{}}
+				(\pubyear)
+					\thepage--\pageref{LastPage}}\\
+				{\scriptsize\sffamily {\bfseries ISSN:} 0340--6253}\\
+				{\scriptsize\sffamily \textbf{doi:} \doi{10.46793/match.\vol-\num.\id}}
+			\end{flushright}
+		\end{minipage}
+		\rule[1em]{\textwidth}{.353mm}
+		\baselineskip=0.30in
+		{\Large\bfseries \@title} \par
+		\vspace{5mm}
+		\baselineskip=0.2in
+		{\large\bfseries \@author}\par
+		\vspace{1mm}
+		{\it \@address} \par
+		{\small\tt \@email} \par
+		\vspace{3mm}
+		{\small (Received \@date)} \par
+	\end{center}
+	\vspace{3mm}
+}
+\newcommand{\address}[1]{\def\@address{#1}}
+\newcommand{\email}[1]{\def\@email{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+%\title{}
+%\author{}
+%\address{}
+%\email{}
+
+
+\newcommand{\vol}{00}
+\newcommand{\num}{00}
+\newcommand{\pubyear}{0000}
+\newcommand{\id}{xxxxx}
+%%setting page-number
+\setcounter{page}{1}
+
+
+\thispagestyle{empty}
+\makeatother
+
+%% Making << \acknowledgment >> command
+\newcommand{\acknowledgment}[1]{\vspace{5mm}\singlespacing
+	{\noindent\textbf{\textit{Acknowledgment\/}:} #1}
+}
+
+%% Setting page numbers
+\usepackage{fancyhdr}
+
+%% now reset the headers and footers
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{.3pt}
+\voffset = 18pt
+\headsep = 3pt
+
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+
+\usepackage[margin=1cm,%
+			font=footnotesize,%
+			format=hang,%
+			labelsep=period,%
+			labelfont=bf]{caption}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PLACE ADDITIONAL PACKAGES HERE (if it is needed):
+
+% \usepackage{package}
+% \usepackage[options]{package}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% make the odd pages have the section name on the top right
+\fancyhead[RO]{\footnotesize \thepage}
+%% make the even pages have the chapter name on the top left
+\fancyhead[LE]{\footnotesize \thepage}
+
+%% making page-numbers visible
+\pagestyle{fancy}
+
+
+
+
+% YOU MAY ADD SOME ADDITIONAL LATEX PACKAGES TO THE PREAMBLE, BUT DO NOT MODIFY
+% THE EXISTING CODE ABOVE THIS LINE.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{tikz}
+\usepackage{xurl}
+\input{glyphtounicode}
+\input{glyphtounicode-cmex.tex}
+% Map extensible math glyphs in the PDF text layer.
+\pdfglyphtounicode{mu}{03BC}
+\pdfglyphtounicode{Delta}{0394}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{hatwide}{0302}
+\pdfglyphtounicode{hatwider}{0302}
+\pdfglyphtounicode{hatwidest}{0302}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Variance-Optimal Reversible Adsorption in Pore Networks},
+ pdfauthor={Haohe Chen},pdfsubject={First-passage variance and adsorption capacity}}
+% Journal production data have not been assigned.
+\renewcommand{\doi}[1]{\textit{unassigned}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\E}{\mathbb{E}}
+\definecolor{deep}{HTML}{2878B5}
+\definecolor{sky}{HTML}{9AC9DB}
+\definecolor{peach}{HTML}{F8AC8C}
+\definecolor{oxide}{HTML}{C82423}
+\title{Variance-Optimal Reversible Adsorption\\in Pore Networks}
+\author{Haohe Chen}
+\address{Independent Researcher, Shanghai 200336, China}
+\email{xiaochh2020@163.com\\
+\href{https://orcid.org/0009-0007-5511-6050}{ORCID 0009-0007-5511-6050}}
+\date{---}
+\begin{document}
+\maketitle
+\begin{abstract}
+How should a fixed amount of adsorbent be distributed to reduce the
+variance of release times? For a uniformly chosen outlet we characterize
+optimality of uniform capacity by a Green matrix test. Equal mean times across outlets before binding are neither necessary nor sufficient. On every unit
+tree of order at least three a small transfer from some leaf improves
+the design. A sharp Wiener bound shows that the reverse effect at
+another leaf first occurs at order twelve. We also show
+that a site can empty and refill as capacity increases. On a unit path
+the optimum occupies fewer than $4K+2$ central sites at total capacity
+$K$. With one or both ends absorbing, we prescribe the mean. Occupied
+layers form an interval whose endpoints increase weakly with the mean.
+\end{abstract}
+
+\onehalfspacing
+\section{Release from a channel}
+Encapsulation of volatile molecules in zeolites is one setting in which
+reversible retention can prolong release \cite{li}. Suppose that a pore
+network is given and that the total density of binding sites is fixed.
+Can a change in their distribution make the escape time more predictable?
+Figure~\ref{fig:protocols} illustrates how the answer depends on the
+location of the absorbing surface. In this example one fixed exit
+leaves its two nearest usable sites empty. Two exits yield a peak
+on each side of the centre.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=4.5mm,y=12mm,font=\footnotesize]
+\foreach \offset/\heading/\average in
+ {0/{Random outlet}/{88/7},8/{Left end}/{163/7},16/{Both ends}/{67/14}}{
+ \begin{scope}[shift={(\offset,0)}]
+ \node at (3,2.43) {\bfseries\heading};
+ \node at (3,2.02) {$\mu=\average$};
+ \foreach \h in {0,.5,1,1.5} \draw[black!17] (-.47,\h)--(6.47,\h);
+ \draw[black!55](-.47,0)--(6.47,0);
+ \foreach \j in {0,...,6} \node[below,inner sep=3.4pt] at (\j,0) {\j};
+ \end{scope}}
+\foreach \h in {0,0.5,1,1.5}\node[left,inner sep=1.7pt] at(-.47,\h){$\h$};
+\foreach \i/\a in {0/9.137,1/36.934,2/52.334,3/57.262,4/52.334,5/36.934,6/9.137}
+ \fill[deep] (\i-.32,0) rectangle (\i+.32,{\a/63.518});
+\foreach \i/\a in {11/7653,12/11071,13/5793,14/3791}
+ \filldraw[fill=sky,draw=deep] (\i-.32,0) rectangle (\i+.32,{\a/7077});
+\foreach \i/\a in {17/19,18/268,19/114,20/268,21/19}
+ \filldraw[fill=peach,draw=oxide] (\i-.32,0) rectangle (\i+.32,{\a/172});
+\foreach \i in {8,16,22}\fill[oxide] (\i-.21,-.08) rectangle (\i+.21,.08);
+\foreach \i in {9,10}\filldraw[fill=white,draw=black] (\i,0) circle(2pt);
+\end{tikzpicture}
+\caption{Optimal site loads on a unit path at $K=4$. The mean $\mu$ is
+automatic in the first panel and prescribed in the other two. Squares mark
+fixed exits and circles mark empty usable sites. The horizontal axis gives
+the site index.}\label{fig:protocols}
+\end{figure}
+
+On a connected network of $n$ sites let $c_{ij}=c_{ji}\ge0$ be mobile
+jump rates. The positive Laplacian acts by
+$(\Lap v)_i=\sum_jc_{ij}(v_i-v_j)$. A mobile molecule at $i$ binds
+at rate $x_i/\beta$ and desorbs at rate $1/\beta$ into its original
+mobile state. Thus $x_i$ is a dimensionless equilibrium ratio, and
+$\beta>0$ is the mean duration of a bound episode. We assume exponential
+clocks, immobile bound states and dilute conditions without competition.
+Our design variables are $x_i\ge0$ with $\sum_i x_i=K>0$.
+
+The mobile start is uniform on all sites. Escape occurs on first reaching
+a member of a nonempty set $E$, at time zero for starts in $E$. In a
+scan we choose one outlet uniformly and independently per trial, then
+hold it fixed. In a second protocol one or both ends of a channel remain
+absorbing. For escape time $\tau$ we pool all trials to compute
+$\mu=\E\tau$ and $V=\E[\tau^2]-\mu^2$, retaining the variance
+between outlets.
+
+First-passage moments can be obtained from occupation times \cite{kac}.
+Le et al.\ \cite[eqs.~(6)--(8)]{le} study random edge traversal costs, averaging
+pairwise variances with first returns included. Menon \cite{menon}
+varies diffusivity to minimize a mean. Here we keep mobile rates fixed,
+vary binding at vertices and minimize pooled variance. The scan has
+constant mean on each mass constraint. With a fixed surface we can
+select a feasible mean and then optimize the variance at that mean.
+In studies of imperfect reactions, a molecule may visit the target
+several times before capture \cite{guerin}. Here the target absorbs
+on arrival and each reversible delay occurs before that first visit.
+
+Write $T,X,U$ for the mean without binding, the loaded mean and the
+loaded second raw moment, indexed by starting site. Products of vectors
+inside an entry are pointwise. These functions vanish on $E$ and satisfy
+off~$E$
+\begin{equation}\label{mom}
+ \Lap T=\one,\quad \Lap X=\one+x,\quad
+ \Lap U=2\big((\one+x)X+\beta x\big).
+\end{equation}
+Indeed, a bound start adds an independent exponential wait, increasing
+the two raw moments by $\beta$ and $2\beta(X_i+\beta)$. In the mobile
+backward equations these increments enter at rate $x_i/\beta$.
+Absorption has a uniformly positive probability in a fixed time from
+every state, so both moments are finite. With the usual Euclidean inner product, the energy
+$\ip{v}{\Lap v}=\tfrac12\sum_{ij}c_{ij}(v_i-v_j)^2$ is positive
+for nonzero $v$ vanishing on $E$. Each grounded equation therefore has
+a unique solution. By symmetry, if $\Lap v=f$ off $E$ with this
+boundary condition, then $\sum_i v_i=\ip{T}{f}$.
+
+\section{A spectral criterion for a random outlet}\label{sec:score}
+For outlet $j$, add a subscript $j$ to the solutions of \eqref{mom}.
+Let $G$ invert $\Lap$ on $\one^\perp$ and vanish on constants. Set
+\[
+ R_j=\frac1n\sum_i T_j(i),\quad C=\sum_jR_j,\quad
+ S_i=\sum_j T_j(i)\big(T_j(i)+R_j\big).
+\]
+The quantity $R_j$ fixes an outlet and averages over starts. The score
+$S_i$ fixes a start and sums over outlets. Define $w=1+K/n$,
+$\bar x=K\one/n$, $B=2CG+2nG^2$ and $p(x)=wS+Bx$.
+
+\begin{theorem}\label{crit}
+The scan mean is $wC/n$. For loads $x,y$ of mass $K$ and $d=G(y-x)$,
+\begin{equation}\label{diff}
+ \frac{n^2}2[V(y)-V(x)]=\ip{p(x)}{y-x}
+               +C\ip{d}{\Lap d}+n\|d\|^2 .
+\end{equation}
+The minimizer is unique and independent of $\beta$. It is characterized
+by $p_i(x)=\min_jp_j(x)$ at each $i$ with $x_i>0$.
+Uniform load is optimal for some $K,\beta>0$ if and only if it is
+optimal for all $K,\beta>0$. Both conditions are equivalent to constant
+$S$ and to the test
+\begin{equation}\label{green}
+ (G^2)_{ii}-3\sum_jG_{ij}G_{jj}
+ \quad\text{is independent of }i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Writing $\Lap T_j=\one-ne_j$ on the full network gives
+\begin{equation}\label{empty}
+ T_j(i)=R_j-nG_{ij},\quad R_j=nG_{jj},\quad
+ \sum_jT_j(i)=C=n\tr G.
+\end{equation}
+The last identity is a random-target relation of Kemeny type
+\cite{hunter}. For $z=x-\bar x$ and $u=Gx$ we have
+$X_j(i)=wT_j(i)+u_i-u_j$. Averaging proves the mean claim.
+By the grounded summation formula, the pooled second moment times
+$n^2/2$ equals
+\[
+ \sum_{i,j} T_j(i)\big[(w+z_i)(wT_j(i)+u_i-u_j)+\beta x_i\big].
+\]
+The binding term is $\beta KC$. Since $\ip{z}{T_j}=-nu_j$,
+the linear term in $z$ is
+$w(\sum_{i,j}z_iT_j(i)^2-n\ip{R}{u})=w\ip{S}{z}$.
+The quadratic term is $C\ip{z}{u}+n\|u\|^2$.
+Polarization gives \eqref{diff}. Its remainder is positive when $x\ne y$,
+as $C\ge0$ and $\Lap d=y-x$. Compactness and strict convexity give
+a unique minimum. A small transfer from any occupied $i$ tests
+$p_j-p_i$. Conversely, the support condition makes the linear term in
+\eqref{diff} nonnegative for every feasible $y$.
+Now $p(\bar x)=wS$, and \eqref{empty} gives
+$S_i=2\sum_jR_j^2+n^2((G^2)_{ii}-3\sum_jG_{ij}G_{jj})$.
+\end{proof}
+
+Constancy of $R$ alone fails in both directions. Split a complete
+network into two blocks with respective internal rates $a,b$ and cross
+rate $c$. The following values of $R,S$ are per site in each block.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Sizes & $(a,b,c)$ & $R$ & $S$\\
+\midrule
+$2,2$ & $(5,2,10)/60$ & $(11,13)/2$ & $(340,340)$\\
+$2,3$ & $(9,16,24)/288$ & $(58,58)/5$ & $(7584,7574)/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check, the off-diagonal entries of $T_j(i)$ within the blocks
+are $8,10$ and the cross entries out of the first and second blocks
+are $8,7$ in the first network. In the second network these four
+values are $16,15,14,14$. Each column satisfies \eqref{empty}.
+
+With $u=Gx$, a molecule initially bound at $i$ with probability $x_i/K$ instead
+has mean release time $\mu+\beta+\ip{u}{\Lap u}/K$, by averaging
+$X_j(i)+\beta$. Uniform capacity uniquely minimizes that mean.
+The next result exhibits a whole class on which minimizing scan
+variance requires a different design.
+
+\section{Leaf transfers and the Wiener index}\label{trees}
+Now each edge of a simple connected graph has rate one. For a leaf
+$\ell$ with neighbour $b$ put $\Delta_\ell=S_\ell-S_b$.
+The equation at the leaf gives
+$T_j(\ell)-T_j(b)=a_j=1-n\mathbf 1_{\{j=\ell\}}$.
+Summing $a_j(2T_j(\ell)-a_j+R_j)$ yields
+$\Delta_\ell=3C-nR_\ell-n(n-1)$. Since $\Lap e_\ell=e_\ell-e_b$,
+the potential $d$ in \eqref{diff} for an inward transfer of size $t$
+is $t(\one/n-e_\ell)$. For $0\le t\le K/n$ this gives
+\begin{equation}\label{trans}
+ \frac{n^2}{2}\big[V(\bar x+t(e_b-e_\ell))-V(\bar x)\big]
+ =(C+n-1)t^2-w\Delta_\ell t .
+\end{equation}
+
+Hitting times and distances on trees are closely related \cite{gw}.
+Our walk has total jump rate equal to the degree. On a tree of order
+$n\ge3$ let $H_v=\sum_u\mathrm{dist}(v,u)$ be the transmission of $v$,
+$W=\frac12\sum_vH_v$ the Wiener index and $h$ the least transmission
+among leaves.
+
+\begin{theorem}\label{leaf}
+On a unit tree, $C=W$ and $\Delta_\ell=4W-nH_\ell-n(n-1)$. Moreover,
+\begin{align}
+ (n-1)h&\le3W-n(n-1),\label{ht}\\
+ \max_\ell\Delta_\ell&\ge n+\frac{n-4}{n-1}W\ge(n-2)^2.\label{best}
+\end{align}
+Equality in \eqref{ht} holds precisely for paths and stars subdivided
+into arms of equal length. For $n\ge5$ the least possible score range
+is $(n-2)^2$, attained only by stars. Uniform capacity is never optimal.
+\end{theorem}
+\begin{proof}
+Root at $r$. Let $m_v$ count the vertices below $v$, including $v$,
+and write $p$ for its parent if $v\ne r$. Sum $\Lap T_j=\one-ne_j$
+on this subtree to get $T_j(v)-T_j(p)=m_v$ minus $n$ if $j$ lies
+in the subtree. Along the path from $i$ to $j$ the two opposing drops
+add to $n$ per edge. Summing $T_j(i)+T_i(j)=n\,\mathrm{dist}(i,j)$
+and using \eqref{empty} gives $nR_i=nH_i-W$ and $C=W$, hence the
+formula for $\Delta_\ell$.
+
+Edge counts give $H_r=\sum_{v\ne r}m_v$,
+$W=\sum_{v\ne r}m_v(n-m_v)$ and $H_v-H_p=n-2m_v$.
+Choose $r$ minimizing $H_r$. Then all $m_v$ off the root are at most
+$n/2$ and $r$ is internal. Put $A_v=H_v+(m_v-1)(n-m_v)$.
+For a child $u$ of $v\ne r$,
+\[
+ A_v-A_u=(m_v-1-m_u)(n-m_v-m_u)\ge0.
+\]
+The second factor is positive. Thus $A_v\ge h$ off the root because
+$A_\ell=H_\ell$. Summing gives
+$\sum_{v\ne r}(A_v-h)=3W-n(n-1)-(n-1)h$.
+Equality forces each nonterminal vertex off the root to have just
+one child, and all branch tips to tie. A branch of length $s$ has tip
+transmission $H_r+s(n-1-s)$. Unequal lengths can tie only if they
+sum to $n-1$, giving a path. Conversely these trees give equality.
+
+The formula for $\Delta_\ell$ now yields the first bound in \eqref{best}.
+For $n\ge4$ use $W\ge(n-1)^2$, since every edge contributes at least
+$n-1$, with equality throughout only on a star. The three-site path
+gives equality directly. On a star the scores take just two values.
+Finally \eqref{trans} gives an improving small transfer at a leaf of
+minimum transmission. On that edge, the best transfer size
+is $\min\{K/n,w\Delta_\ell/(2(W+n-1))\}$.
+\end{proof}
+
+\subsection{When can the sign reverse?}
+Brooms occur in extremal ratios of tree distances \cite{bes}.
+Here we keep every integer transmission of a marked root $r$.
+Sort the strict descendant counts $m_v-1$ into nonincreasing order
+$a_0\ge\cdots\ge a_{n-1}$. For $1\le k<n$ and $0\le x\le n-1-k$
+let $\mathcal{B}(k,x)$ consist of the path $0,\ldots,k$ marked at zero,
+with $x$ extra leaves at $k$ and the other $n-1-k-x$ at $k-1$.
+
+\begin{theorem}\label{broom}
+For each integer $n-1\le H\le n(n-1)/2$, fill the capacities
+$n-1-i$ in order from $i=0$ until the total is $H$. Write $b$ for
+the resulting vector, with $k$ full entries followed by $x$ and zeros.
+Every tree with $H_r=H$ satisfies
+\[
+ W-W_*(H)\ge\sum_i(a_i-b_i)^2,\qquad
+ W_*(H)=n(n-1)+(n-2)H-\sum_i b_i^2 .
+\]
+The minimum is attained precisely by $\mathcal{B}(k,x)$ up to marked isomorphism.
+The least $\Delta_\ell$ among all marked leaves of order $n$ is
+\begin{equation}\label{worst}
+ (n-2)^2-\sum_{i=2}^{t}(n-1-i)(n-4(i-1)),\qquad t=\lceil n/4\rceil.
+\end{equation}
+It is negative exactly for $n\ge12$.
+\end{theorem}
+\begin{proof}
+Descendants follow their ancestors in the order, so $a_i\le n-1-i$.
+Counting ancestor pairs yields $H=\sum_i a_i$. The edge formula gives
+$W=n(n-1)+(n-2)H-\sum_i a_i^2$, whence
+\[
+ W-W_*-\sum_i(a_i-b_i)^2=2\sum_i(b_i-a_i)(a_i-a_k)\ge0.
+\]
+Indeed the two factors are nonnegative before $k$ and nonpositive
+afterwards. A minimizer has $a=b$. Each of the first $k$ vertices is
+then an ancestor of every later one. These form a path to the parent
+of $k$. All remaining vertices are leaves attached at $k-1$ or $k$,
+with exactly $x$ at $k$. This also proves attainment.
+
+For $c\ge0$, minimize $cW-nH$. After removing $cn(n-1)$, the
+contribution at $i$ equals
+\[
+ a_i(c(i-1)-n)+c\,a_i(n-1-i-a_i).
+\]
+The minimum occurs at the full endpoint for negative linear
+coefficient and at zero for positive coefficient. At a tie only
+endpoints minimize. The coefficients increase weakly and are negative
+at $0,1$. The minimizing profiles are therefore precisely the brooms
+$\mathcal{B}(j+1,0)$ with $1\le j\le n-2$, $c(j-1)\le n$, and either
+$j=n-2$ or $cj\ge n$. All have a marked leaf. Taking $c=4$ and
+starting at the star gives \eqref{worst}, attained at $j=t$ and also
+at $j=t+1$ if $4\mid n$. For $n=3,\ldots,11$ the values are
+$1,4,7,10,13,16,14,10,4$. For $n\ge12$ retaining only $i=2,3$
+gives at most $-n^2+15n-40\le-4$.
+\end{proof}
+
+For example, eight single edges and a three-edge arm at one hub give
+$W=146$ at order twelve. A short tip has $H_\ell=24$ and
+$\Delta_\ell=164$, whereas the long tip has $H_\ell=38$ and
+$\Delta_\ell=-4$. By \eqref{trans}, every positive feasible inward
+transfer at the latter tip increases variance.
+
+\section{Can an occupied site become empty?}\label{nest}
+Let $s=K/w$ and $z=x/w$. Theorem~\ref{crit} reduces the design
+problem to
+\begin{equation}\label{qp}
+ \min_{\substack{z\ge0\\ \sum_i z_i=s}}
+   \big(\ip{h}{z}+\tfrac12\ip{z}{Bz}\big),\qquad h=S,\quad 0<s<n .
+\end{equation}
+To distinguish the role of the quadratic term from that of $S$, we
+first allow arbitrary fixed $h$ and $s>0$. The dependence on mass
+has a counterpart for equilibrium measures on the line in an
+external field \cite{buy}. Following the finite
+potential-theoretic maximum principle \cite{horvath}, say that $B$
+passes the maximum test if for every nonzero $u\ge0$ the maximum
+of $Bu$ is attained on $\supp u$.
+
+\begin{theorem}\label{nesting}
+The optimal supports in \eqref{qp} are nested in mass for all
+fixed fields $h$ if and only if $B$ passes the maximum test. Equivalently, for every $h$ all optimal coordinates are
+nondecreasing. A sufficient condition is
+\begin{equation}\label{screen}
+ n^2G_{ij}\le C \qquad(i\ne j).
+\end{equation}
+It holds for $n\le4$. On unit trees of order $n\ge3$ it is also
+necessary and amounts to $n(H_\ell-n+1)\le2W$ at every leaf.
+The first order admitting a tree that fails the test is eight.
+\end{theorem}
+\begin{proof}
+At an optimum $z$, $p=h+Bz$ is minimal on $\supp z$.
+Assume the maximum test and optimize an extra positive mass with
+linear field $p$, obtaining $u$. Some $j\in\supp u$ maximizes $Bu$.
+For $i\in\supp z$ we have $p_i\le p_j$ and $(Bu)_i\le(Bu)_j$.
+Thus $p+Bu$ is minimal on both supports, so $z+u$ is optimal. This
+implies coordinate monotonicity and hence nesting. For the physical
+score, $s$ and $w$ both increase strictly with $K$, so $x_i=wz_i$
+then grows strictly once it becomes positive.
+
+Conversely, if $q=Bu$ satisfies $q_i>q_j$ throughout $j\in\supp u$,
+put $h=-q$ on $\supp u\cup\{i\}$ and $h_j>\max(-q_i,-q_j)$
+elsewhere. Then $u$ minimizes at its own mass. For sufficiently small
+$\epsilon>0$, $h+\epsilon Be_i$ has its strict minimum at $i$.
+Thus $\epsilon e_i$ is optimal and nesting fails.
+
+For $u_i=0$, \eqref{screen} gives
+$(\Lap Bu)_i=-2C(\sum_j u_j)/n+2n(Gu)_i\le0$.
+If all maximizers lay there, connectivity would give a maximizing
+site adjacent to a smaller value, a contradiction. For $G_{ij}>0$,
+set $a=G_{ii}+G_{jj}\ge2G_{ij}$. Sum the nonnegative quadratic
+forms of $G$ at $e_i+e_k$ and $e_j+e_k$ over $k\ne i,j$ to obtain
+$2\tr G\ge(6-n)a+4G_{ij}\ge8G_{ij}$ for $n\le4$.
+
+On a tree, a maximizing off-diagonal pair $i,j$ is adjacent since
+$(\Lap Ge_j)_i=-1/n$ requires a neighbour of $i$ with a larger
+entry. The commute identity gives
+$2n^2G_{ij}=n(H_i+H_j-n)-2W$ on edges.
+Choose $H_i\ge H_j$ and root at $j$. A child of $i$ would have
+smaller subtree size, hence larger transmission than $i$, contradicting
+maximality on the child edge. Thus $i$ is a leaf. On every leaf edge
+$\ell,b$ we have
+\[
+ n^2G_{\ell b}=n(H_\ell-n+1)-W,\qquad
+ B_{\ell b}-B_{bb}=\frac2n(n(H_\ell-n+1)-2W),
+\]
+the second equality by applying $\Lap$ to $Be_b$. Failure of the leaf
+inequality therefore violates the maximum test at $u=e_b$.
+By the proof of Theorem~\ref{broom} with $c=2$, the minimum margins
+$2W-n(H_\ell-n+1)$ for orders three through seven are $5,8,10,10,6$.
+For $n\ge8$, $\mathcal{B}(5,0)$ has margin $-2n^2+22n-50<0$.
+\end{proof}
+
+The preceding failure allows a specially chosen field. The next
+examples use the physical score $S$ itself, for every $\beta>0$.
+
+\begin{theorem}\label{return}
+On the unit path $0,\ldots,4$ with seven additional leaves at $4$,
+site $0$ is empty at the optimum exactly for
+$1/3\le K\le133/314$. On the path $0,\ldots,5$ with successive
+rates $2,1,8,3,5$, the analogous interval is
+$[34/29,402242/284077]$. In the latter case the support at $K=9/2$
+is $\{0,1,2,4\}$.
+\end{theorem}
+\begin{proof}
+Table~\ref{knots} gives a rational certificate. Start with the support
+$\{0\}$ in each column and make the indicated changes from top to
+bottom. At a knot use the intersection of the adjacent supports.
+
+\begin{table}[tbp]
+\centering
+\caption{Successive changes of support as $K$ increases.
+Signs denote entry and exit.}\label{knots}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rclrc@{}}
+\toprule
+\multicolumn{2}{c}{Unit tree}&&\multicolumn{2}{c}{Weighted path}\\
+$K$ & Change && $K$ & Change\\
+\midrule
+$1/92$ & $+1$ && $34/4299$ & $+1$\\
+$1/3$ & $-0$ && $34/29$ & $-0$\\
+$64/175$ & $+2$ && $1097/782$ & $+2$\\
+$133/314$ & $+0$ && $402242/284077$ & $+0$\\
+$928677/809225$ & $+3$ && $1053915464/256046249$ & $+4$\\
+$1880067808/683246315$ & $+4$ && $84910495828/17548732193$ & $+3$\\
+$121120782946/7594967961$ & $+[5,11]$ && $567228477611/74354781186$ & $+5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are details for reproducing the arithmetic. For each tree
+$T_j(i)$ is a sum over edges on the path from $i$ to $j$. Each
+contributes the size of the component on the $i$ side divided by
+its rate, by the subtree equation. Recover $G$ from \eqref{empty}.
+On an open interval of proposed support $I$, set $x_{I^c}=0$ and
+solve the nonsingular system
+\[
+ \begin{pmatrix}B_{II}&-\one\\ \one^\top&0\end{pmatrix}
+ \binom{x_I}{\lambda}
+ =\binom{-wS_I}{K}.
+\]
+Nonsingularity follows from positivity on the zero-sum subspace.
+Both $x$ and $p-\lambda\one$ are affine in $K$.
+Substitution at zero and the seven successive knots gives nonnegative
+$x$, with support respectively empty and the listed intersections.
+The zero sets of $p-\lambda\one$ are respectively
+\[
+ \{0\},\ \{0,1\},\ \{0,1\},\ \{1,2\},\
+ [0,2],\ [0,3],\ [0,4],\ V_{\rm all}
+\]
+on the tree, with $[0,3]$ replaced by $\{0,1,2,4\}$ on the path.
+All other entries are positive. Here $V_{\rm all}$ denotes all sites.
+For the final ray replace $w,K$ on the right by $1/n,1$ to obtain
+strictly positive slopes for every load. For example, on the second
+interval $x_0=(1-3K)/89$ and $(34-29K)/4270$, respectively.
+Linear interpolation and Theorem~\ref{crit} prove the claims.
+\end{proof}
+
+\section{Localization on a uniform path}\label{path}
+For a unit path with sites $0,\ldots,n-1$, $n\ge3$, the support
+behaves more regularly. Denote the path Laplacian on $s$ sites by
+$\Lap_s$ and put $E_s=e_0+e_{s-1}$, including $E_1=(2)$. Set
+\[
+ A=(n^2-1)/6,\qquad b=1+2K/n,\qquad q=(n+K)/2 .
+\]
+
+\begin{lemma}\label{local}
+For a feasible load the scaled marginal $P=p/(2n)$ satisfies
+\begin{equation}\label{fourth}
+ \Lap_n^2P=(I+A\Lap_n)x-b\one+qE_n .
+\end{equation}
+A pair $Z,x\ge0$ satisfying \eqref{fourth} in place of $P,x$ with
+$Z_ix_i=0$ certifies feasibility and optimality of $x$.
+\end{lemma}
+\begin{proof}
+For $i\le j$ summing edge drops gives
+$2T_j(i)=j(j+1)-i(i+1)$. Reflect the indices for $i>j$.
+Thus $R_j=(j-(n-1)/2)^2+A/2$ and $C=nA$.
+For $1\le i<n$ put $\delta_j=T_j(i-1)-T_j(i)$, equal to
+$i-n$ for $j<i$ and $i$ otherwise. Summing the two quadratics
+in $j$ on these ranges gives
+\[
+ S_{i-1}-S_i=\sum_j\delta_j(2T_j(i)+\delta_j+R_j)
+           =ni(n-i)(n-2i)/6 .
+\]
+The cubic also gives the zero exterior differences at $i=0,n$.
+Hence $\Lap_n^2S=n^2E_n-2n\one$. Apply $\Lap_n^2$ to $wS+Bx$
+to get \eqref{fourth}. Conversely summing \eqref{fourth} yields
+$\sum_i x_i=nb-2q=K$, and $Z-P$ is constant. Apply
+Theorem~\ref{crit}.
+\end{proof}
+
+Keep $A$ fixed for all interval lengths. Let
+$(I+A\Lap_s)H_s=E_s$, $h_s=H_s(0)$. Then $H_1=(2)$,
+$H_2=(1,1)$ and
+\begin{equation}\label{recur}
+ H_{s+2}=(1-r,rH_s,1-r),\qquad r=A/(A+1+Ah_s).
+\end{equation}
+Indeed, the new end exceeds its neighbour by $r/A$, cancelling
+the old end source $r$ on each side. Thus $H_s$ is positive and
+symmetric with sum two and with maxima only at the ends for $s>2$.
+For $s\le n$ we have $2\le sh_s<4$, strictly on the left for
+$s>2$. Use the average for the lower bound. For the upper bound insert
+$h_d<4/d$ into the increasing recursion for $h_{d+2}$ and use
+$d(d-2)<8A$ when $d+2\le n$.
+
+For a candidate end distance $a$ with $0\le2a<n$, let
+$s=n-2a$, $h=h_s$, $Q=q-ab=(sb-K)/2$ and $\ell=a/(a+1)$.
+Set
+\begin{equation}\label{rim}
+ \begin{aligned}
+ C_a&=aQ/2+a(a-1)b/6,\qquad u_a=C_a/A-\ell\xi_a,\\
+ \xi_a&=\frac{b-Qh-(1-h)C_a/A}{1-\ell(1-h)} .
+ \end{aligned}
+\end{equation}
+In particular $\xi_a=b-Qh-(1-h)u_a$.
+
+\begin{theorem}\label{profile}
+Choose the first $a=0,1,\ldots$ with $\xi_a\ge0$. This choice exists.
+With $u=u_a$ the optimal load vanishes off $[a,n-1-a]$ and equals
+\begin{equation}\label{design}
+ x_{a+j}=b-(Q-u)H_s(j)-uE_s(j),\qquad 0\le j<s .
+\end{equation}
+Each strict interior entry is positive. The ends carry $\xi_a$
+when $s>1$, and a singleton carries $K$.
+All sites are occupied exactly when $K>n(nh_n-2)/(4-nh_n)$.
+\end{theorem}
+\begin{proof}
+At $s=2$ we get $\xi_a=K/2$. At $s=1$ the numerator is
+$K+C_a/A=K(1-a/(4A))+b(a/4+a(a-1)/6)/A>0$.
+Thus the test terminates. If $a=0$ then $u=0$, $Q>0$
+and $Z=0$ certifies \eqref{design} by Lemma~\ref{local}.
+For $a>0$ substitute \eqref{recur} at length $s+2$ and replace
+$Q$ by $Q+b$ to get
+\begin{equation}\label{prior}
+ \xi_{a-1}<0\ \Longleftrightarrow\
+ A(b-Qh)<Q+C_{a-1}=(a+1)C_a/a .
+\end{equation}
+This says $u>0$. Moreover $Q>b/3$. Otherwise $C_a\le a^2b/6$,
+and $h\le2$, $6A\ge4a(a+1)$ in \eqref{prior} would imply
+$b<(2/3+a(a+1)/(6A))b\le11b/12$.
+Therefore $0<u\le C_a/A\le a^2Q/(2A)<Q$.
+The maxima of $H_s$ give the stated signs, using $b-2Q=K$
+for $s=1$.
+
+For the empty part at the left put
+\[
+ g_i=Au\,i/a+i(a-i)(3q-b(a+i))/6\qquad (0\le i\le a).
+\]
+These values are nonnegative since $q=ab+Q$. We have
+$g_0=0$, $g_a=Au$, and the polynomial gives
+$g_{a+1}=-A\xi_a$ by \eqref{rim}.
+Put $Z_i^{\rm L}=\sum_{i<j\le a}g_j$ and
+$Y_i^{\rm L}=g_{i+1}-g_i$ for $i<a$, zero for $i\ge a$.
+Write $Z,Y$ for the respective sums with their reflections. Then
+$Z\ge0$ vanishes throughout the chosen interval.
+
+Let $J=e_a+e_{n-1-a}$ and extend $v=b\one-(Q-u)H_s$ by
+zero to the full path. Thus $x=v-uJ$ and $v_a=\xi_a+u$ even for
+$s=1$. Directly $\Lap_nZ^{\rm L}=Y^{\rm L}-Au e_a$.
+Using $2g_i-g_{i-1}-g_{i+1}=q-bi$ and the omitted value
+$g_{a+1}$ gives
+\[
+ \Lap_nY^{\rm L}=qe_0-b\one_{\{i<a\}}-Qe_a+Av_a(e_a-e_{a-1}).
+\]
+On the interval, $(I+A\Lap_s)v=b\one-(Q-u)E_s$. Extending
+adds precisely the boundary term $Av_a(e_a-e_{a-1})$ and its
+reflection. Thus
+\[
+ \Lap_n Y=(I+A\Lap_n)v-uJ-b\one+qE_n,\qquad
+ \Lap_n Z=Y-AuJ .
+\]
+These are \eqref{fourth} after substitution, counting both ends for
+a singleton. Lemma~\ref{local} applies. Finally $\xi_0=b-qh_n>0$
+gives the claimed full-support threshold since $nh_n<4$.
+\end{proof}
+
+\subsection{Activation of successive layers}
+Let $\kappa_{n,a}=0$ if $s=n-2a\le2$. Otherwise define it as
+the root in $K$ of the affine function $\xi_a$ in \eqref{rim}.
+
+\begin{theorem}\label{limit}
+The thresholds exist and decrease strictly with $a$. Site $i$ is
+occupied exactly when $K>\kappa_{n,\min(i,n-1-i)}$.
+For $s\ge3$ let $k_s=(s-2)/4$. Then
+\[
+ \kappa_{n,a}>k_s,\qquad
+ \kappa_{n,a}=k_s+3k_s^2/n+o(n^{-1})
+ \quad(n=2a+s,\ a\to\infty,\ s\ \text{fixed}).
+\]
+In particular $|\supp x|<4K+2$. At fixed $K$ the eventual width
+for each parity of $n$ is the smallest positive integer $s$ of that
+parity with $s\ge4K$. When $s\ge2$ the loads on this central interval
+satisfy
+\begin{equation}\label{plateau}
+ x_{a+j}=
+ \begin{cases}
+ (4K-s+2)/8-3K(s-2)/(8n)+o(n^{-1}),&j=0,s-1,\\
+ 1/4+3K/(4n)+o(n^{-1}),&0<j<s-1 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We give the finite sign test since it decides the borderline case
+$4K=s$. For all lengths define
+\[
+ U_s=2(12A+2s(s-2)),\qquad W_s=s(12A+(s+1)(s-2)).
+\]
+Then $h_s\ge U_s/W_s$. At lengths one and two equality holds,
+and the increasing recursion \eqref{recur} propagates the bound since
+\[
+ \begin{aligned}
+ &W_{s+2}(W_s+AU_s)-U_{s+2}((A+1)W_s+AU_s)\\
+ &\hspace{22mm}=s^2(s-1)(s+1)(16A+s^2-4)\ge0 .
+ \end{aligned}
+\]
+
+For $s\ge3$ put $B_0=n+2K$, $H=sB_0-nK$,
+$M=3aH+2a(a-1)B_0$, $D=H(n^2-1)-M$ and $F=2B_0(n^2-1)-M$.
+Then $2n(n^2-1)(1-\ell(1-h))\xi_a=F-Dh$.
+Its slope in $K$ is
+\[
+ (4-sh)(n^2-1)+a[2h(n^2-1)-(1-h)(3s-2a-4)]>0
+\]
+since $2h(n^2-1)\ge4(n^2-1)/s>3s$, $h<1$ and $sh<4$.
+At $K=k_s$, $H\ge(3s+2)B_0/4\ge2B_0$ implies
+$D\ge H(n^2-1-3a-a(a-1))>0$. Expansion gives
+\begin{align*}
+ \frac{4(DU_s-FW_s)}{s-2}
+ &=4s(s-1)(s+1)(s^2-3s+3)\\
+ &\quad+3a[s^2(15s^2-49s+40)+4s-8]\\
+ &\quad+6a^2(s-2)(19s^2-15s-2)\\
+ &\quad+24a^3(s-2)(5s-2)+48a^4(s-2)>0 .
+\end{align*}
+Thus $\xi_a(k_s)<0$ and the root exceeds $k_s$.
+
+At this root, for $a>0$ we have $Q>0$. Otherwise
+$C_a\le a(a-1)b/6<Ab$ contradicts \eqref{rim}. Hence
+$A(b-Qh)=(1-h)C_a<(a+1)C_a/a$, so \eqref{prior} makes the
+preceding test negative. Together with the zero innermost threshold
+this proves strict ordering. Theorem~\ref{profile} now yields the
+activation rule, including the zero end loads at a root. Apply
+$\kappa_{n,a}>k_s$ at the outermost occupied layer to bound the width
+when it is at least three. Smaller widths satisfy the bound directly.
+
+Finally set $\eta=1/n$ and $a=(n-s)/2$ at fixed $s,K$. From
+\eqref{recur}, $H_s(j)=2/s+O(\eta^2)$ since $A^{-1}=O(\eta^2)$.
+Using $Q=(s-K)/2+sK\eta$,
+$C_a/A=1/4+(s-K-2)\eta/4+O(\eta^2)$ and
+$\ell=1-2\eta+O(\eta^2)$ in \eqref{rim} gives
+\begin{align*}
+ \xi_a&=(4K-s+2)/8-3K(s-2)\eta/8+O(\eta^2),\\
+ u_a&=(s-4K)/8+3Ks\eta/8+O(\eta^2).
+\end{align*}
+Evaluate the first expansion at $K=0,1$ to expand the affine root.
+For $s-2<4K\le s$ the layer of width $s$ is eventually occupied,
+and that of width $s+2$ remains empty by the strict finite bound.
+Use \eqref{design} to obtain \eqref{plateau}.
+\end{proof}
+
+\section{Permanent absorbing surfaces}\label{surface}
+Fix a nonempty absorbing set $E$. In this section the only random
+choice of site at time zero is the uniform mobile start. Write
+$\langle z\rangle=\sum_i z_i/n$.
+
+\begin{theorem}\label{fixed}
+Let $X,Y$ be the mean vectors of loads $x,y$, and $z=Y-X$.
+For $0\le t\le1$ we have
+\begin{align}
+ \mu(x)&=\ip{T}{\one+x}/n,\nonumber\\
+ V(x)&=\frac2n\big(\ip{T}{(\one+x)X}+\beta\ip{T}{x}\big)
+                  -\mu(x)^2,\label{vfix}\\
+ V((1-t)x+ty)&=(1-t)V(x)+tV(y)-t(1-t)\mathcal D_E(z),\nonumber\\
+ \mathcal D_E(z)&=\frac1n\bigg[\sum_i(z_i-\langle z\rangle)^2+
+           \sum_{i,j}T_i c_{ij}(z_i-z_j)^2\bigg].\nonumber
+\end{align}
+The nonnegative remainder coefficient $\mathcal D_E(z)$ vanishes
+exactly when the loads agree outside $E$.
+\end{theorem}
+\begin{proof}
+The first two identities follow by grounded summation in \eqref{mom}.
+Since $X$ is affine in $x$, the quadratic coefficient along $y-x$
+is $2\ip{T}{z(y-x)}/n-\langle z\rangle^2$. Off $E$ we have
+$\Lap z=y-x$. Multiply
+\[
+ 2z_i(\Lap z)_i-\Lap(z^2)_i=\sum_j c_{ij}(z_i-z_j)^2
+\]
+by $T_i$ and sum, using $\ip{T}{\Lap(z^2)}=\sum_i z_i^2$.
+This gives $\mathcal D_E(z)$, with $T\ge0$ by the minimum principle.
+If it vanishes then $z$ is constant, hence zero by grounding.
+Uniqueness gives the converse.
+\end{proof}
+
+\subsection{Reduction to layers}
+Use a unit path, with $u=1$ for an exit at zero and $u=2$ for
+exits at both ends, $n\ge u+1$. Group sites by distance $i$
+to the nearest exit. Set
+\[
+ N=n/u,\quad h=\lfloor(n-1)/u\rfloor,\quad L=K/u,\quad
+ w_i=\begin{cases}1,&i<h,\\N-h,&i=h.\end{cases}
+\]
+Layer $i$ comprises $uw_i$ sites. Let $y_i$ be its total load divided
+by $u$. Fix a first usable layer $0\le f\le h$. In particular $f=1$
+excludes exits and $f=0$ allows capacity there. For $0\le i,j\le h$ set
+\[
+ M_{ij}=\min(i,j),\quad T_i=(Mw)_i=i(2N-1-i)/2,\quad
+ \widehat X=M(w+y).
+\]
+For any layer source $v$ the first difference of $Mv$ at $i\ge1$
+is $\sum_{j\ge i}v_j$. Thus the value of $Mv$ copied to each site
+solves the grounded equation with site source $v_i/w_i$.
+At a singleton centre between two exits the two inward differences
+explain $w_h=1/2$. The empty times increase with increments
+$d_i=T_i-T_{i-1}=N-i$.
+
+By \eqref{vfix} a mean $\mu_0$ is feasible precisely when
+$T_fL\le B\le T_hL$, where $B=N\mu_0-\ip{w}{T}$.
+Indeed $B/L$ is the average of allowed times with weights $y_i/L$.
+For two exits, averaging a load and its reflection preserves all
+$y_i$ and the mean. Theorem~\ref{fixed} shows a strict improvement
+unless the load is already symmetric off the exits. For one exit
+every layer is a singleton. Thus distribute each layer equally
+among its nonabsorbing sites and split any exit load arbitrarily.
+The loaded means are then $\widehat X_i$. The minimum variance is
+$2(\min F+\beta B)/N-\mu_0^2$, where
+\begin{equation}\label{fold}
+ \begin{aligned}
+ F(y)&=\sum_i T_i(w_i+y_i)\widehat X_i,\\
+ y&\ge0,\quad y_{i<f}=0,\quad \sum_i y_i=L,\quad \sum_i T_i y_i=B.
+ \end{aligned}
+\end{equation}
+
+\subsection{Which layers are occupied?}
+The marginal is $p_i=T_i\widehat X_i+\sum_j M_{ij}T_j(w_j+y_j)$.
+For $i>f$ let $r_i=(p_i-p_{i-1})/d_i$. For $f<i<h$ the
+successive slope changes have the triangular form
+\begin{align}
+ D_i(y)&=r_{i+1}-r_i=b_i-\alpha_i y_i+\sum_{j>i}\gamma_{ij}y_j,
+ \label{tri}\\
+ b_i&=\frac{7(2d_i-1)}6,\quad
+ \alpha_i=\frac{2T_i}{d_i}-1,\quad
+ \gamma_{ij}=2+\frac{T_i+T_j}{d_i(d_i-1)}.\nonumber
+\end{align}
+Indeed, the coefficient of $y_j$ in $r_i$ is $j$ for $j<i$
+and $i-1+(T_i+T_j)/d_i$ otherwise. For the constant term,
+\[
+ \sum_{j\ge i} w_j T_j=d_iT_i+\sum_{k>i}d_k^2
+ =d_iT_i+d_i(d_i-1)(2d_i-1)/6 .
+\]
+The sum telescopes for both $d_h=1$ and $d_h=1/2$. Thus
+$r_i(0)=3T_i-d_i+(d_i-1)(2d_i-1)/6$.
+Differencing gives \eqref{tri}. All coefficients $b_i,\alpha_i,
+\gamma_{ij}$ are positive.
+
+\begin{theorem}\label{band}
+A feasible profile minimizes \eqref{fold} exactly when all internal
+$D_i\ge0$, with $D_i=0$ whenever positive loads occur on both sides
+of $i$. The optimum is unique. Its occupied layers form an interval
+$[a,b]$ whose endpoints are nondecreasing in the prescribed mean.
+At higher mean the change of load is nonpositive at shallow layers
+and nonnegative at deeper layers, with a single change of sign.
+\end{theorem}
+\begin{proof}
+Compactness gives an optimum. At an occupied internal layer $i$,
+transfer a small amount to $i-1,i+1$ preserving mean. The derivative
+per unit is $d_i d_{i+1}D_i/(d_i+d_{i+1})$, so $D_i\ge0$.
+At an empty layer $D_i>0$ by \eqref{tri}. The polygon through
+$(T_i,p_i)$ on the allowed layers is therefore convex.
+If occupied $j,k$ satisfy $j<i<k$ and $D_i>0$, the point at $i$
+is strictly below their chord. Moving mass from $j,k$ into $i$
+at fixed mean would reduce cost. This proves necessity and excludes
+holes.
+
+Compare distinct profiles $x,y$ of equal mass passing the test.
+At the last index $k$ where they differ take $y_k>x_k$ by
+interchanging them if needed. Let $j<k$ be the last index with
+$y_j<x_j$, which exists by mass balance. If $y$ were positive
+anywhere to the left of $j$, then $D_j(y)=0$. Yet
+\[
+ D_j(y)-D_j(x)=\alpha_j(x_j-y_j)+
+            \sum_{i>j}\gamma_{ji}(y_i-x_i)>0 .
+\]
+Thus $y_i\le x_i$ through $j$ and $y_i\ge x_i$ thereafter.
+In particular $\sum_i(T_i-T_j)(y_i-x_i)>0$ and both support ends
+move weakly to the right. Two profiles passing the test cannot have
+equal means. Since every optimum passes, this proves sufficiency
+and uniqueness as well.
+\end{proof}
+
+The test gives an explicit profile. For $a<b$, set $A_b=0$, $C_b=1$
+and work downwards for $a<i<b$ by
+\[
+ A_i=\frac{b_i+\sum_{j=i+1}^b\gamma_{ij}A_j}{\alpha_i},\qquad
+ C_i=\frac{\sum_{j=i+1}^b\gamma_{ij}C_j}{\alpha_i}.
+\]
+The internal equations force $y_i=A_i+C_it$ for $a<i\le b$, with
+$t=y_b$. The constraints then give
+\begin{equation}\label{explicit}
+ t=\frac{B-T_aL-\sum_{i=a+1}^b(T_i-T_a)A_i}
+         {\sum_{i=a+1}^b(T_i-T_a)C_i},\qquad
+ y_a=L-\sum_{i=a+1}^b y_i .
+\end{equation}
+The $i=b$ term makes the denominator positive. For $a=b$ use
+$y_a=L$ at $B=T_aL$. Set all other entries to zero. Only endpoint
+loads and their applicable $D_i$ need sign checks. Figure~\ref{fig:bands}
+shows the resulting intervals.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.68mm,y=3.2mm,font=\footnotesize]
+\foreach \shiftx/\load/\edge in {0/{1/10}/deep,33/{5}/oxide}{
+ \begin{scope}[shift={(\shiftx,0)}]
+ \node[text=\edge] at (22,9.6) {$K=\load$};
+ \foreach \i in {1,...,8}{
+  \draw[black!15] (8,\i)--(36,\i);
+  \node[left,inner sep=2pt] at (8,\i) {\i};}
+ \foreach \j in {8,15,21,26,30,36}{
+  \draw[black!13] (\j,.5)--(\j,8.5);
+  \node[below,inner sep=1.2pt] at (\j,.5){\j};}
+ \ifnum\shiftx=0
+  \foreach \i/\lo/\hi in {1/8/15,2/8/21,3/15/26,4/21/30,5/26/33,6/30/35,7/33/36,8/35/36}
+   \filldraw[fill=sky,draw=deep](\lo,\i-.32) rectangle(\hi,\i+.32);
+  \fill (26,4) circle (1.5pt);
+ \else
+  \foreach \i/\lo/\ld/\hi/\hd in {1/8/1/3278/215,2/8/1/31730/1371,
+     3/9979/690/17933684/616019,4/527/30/1396144/42935,
+     5/11743/564/120976/3515,6/22057/940/25358/715,
+     7/647741/26320/36/1,8/3240649/127840/36/1}{
+   \edef\startx{\fpeval{\lo/\ld}}\edef\endx{\fpeval{\hi/\hd}}
+   \filldraw[fill=peach,draw=oxide](\startx,\i-.32) rectangle(\endx,\i+.32);}
+  \foreach \i in {3,...,8}\fill (26,\i) circle (1.5pt);
+ \fi
+ \draw[densely dotted] (26,.4)--(26,8.75);
+ \end{scope}}
+\end{tikzpicture}
+\caption{Nine sites with a left exit, $f=1$. Each strip is the closure
+of the range of $B/L$ giving positive load at the indicated depth.
+At $B/L=26$ the dots show the occupied layers, changing from
+layer four alone to layers three through eight.}\label{fig:bands}
+\end{figure}
+
+\begin{corollary}
+An internal layer $i$ can have occupied layers on both sides at some
+mean exactly when $L>b_i/\alpha_i$. For $h\ge f+2$, at most two
+adjacent layers suffice at every mean exactly when $K\le K_{\rm adj}$,
+where
+\[
+ K_{\rm adj}=
+ \begin{cases}
+ 28/(n(n-2)-9),&u=2,\ n\text{ odd},\\
+ 7u/(N(N-1)-4),&\text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Loads on both sides give $D_i=0$ and $L>y_i\ge b_i/\alpha_i$.
+For $L>b_i/\alpha_i$ a point load at $i$ has $D_i<0$, so both
+sides are needed at $B=T_iL$. The decreasing ratio $ub_i/\alpha_i$
+is least at $i=h-1$, where $d_i=3/2$ or $2$.
+\end{proof}
+
+\section{Implications for adsorption design}
+For the last panel in Figure~\ref{fig:protocols}, $f=1$, $u=2$ and
+$B/L=4$. The threshold $14/13$ lies below $K=4$.
+Formula~\eqref{explicit} gives the site loads
+$(0,19,268,114,268,19,0)/172$. The occupied depths are consecutive
+despite the central depression. In the middle panel $u=1$ and
+$B/L=18$ leave the first two usable sites empty.
+Thus even on a uniform channel the surface protocol can change which
+pores should carry the adsorbent.
+
+
+The two experiments separate the effect of retention on the mean from
+its effect on dispersion. In a random-outlet scan, uniform capacity
+minimizes the mean for a stored start, yet moving capacity inwards from
+a suitable leaf reduces mobile-start variance on every unit tree of
+order at least three. With permanent surfaces, specifying a mean fixes
+the capacity-weighted average of the empty passage times. Below the
+adjacent-layer threshold this single number determines the optimal
+mixture of two neighbouring depths. Above the threshold such a mixture
+can lose to a broader distribution.
+
+Both conclusions concern a dilute, linear model with common desorption
+time. In particular, the localized profile in Theorem~\ref{limit}
+assumes that the total capacity stays fixed as the channel grows.
+Variation of the desorption time between sites or competitive binding
+would require a separate analysis.
+
+\section*{Verification and declarations}
+Ten Lean 4.36 modules verify results from the finite moment equations.
+The rational and real network models cover curvature and the stored-start
+comparison. The real model gives the spectral optimality test. The tree developments
+treat leaf transfers and the marked Wiener bound. The support
+developments distinguish the maximum test for arbitrary fields from
+the two examples for the physical score. The remaining modules check
+the path recursion and localization, the reduction to layers and the
+ordered interval problem.
+
+The probabilistic interpretation of the moment equations and the
+rendering of the figures are outside the formal statements. A separate
+rational calculation checks the loads and marginal costs at the knots
+in Table~\ref{knots} and the final slopes. The two figures use TikZ
+scripts embedded in the manuscript and evaluations of
+\eqref{design} and \eqref{explicit}.
+
+\paragraph{Declaration of competing interest.}
+The author has no competing interests.
+
+\paragraph{Funding.}
+This research received no external funding.
+
+\paragraph{Data and code availability.}
+No experimental data were used. The proofs, computational checks and
+source files are provided with the project at
+\url{https://github.com/p1us-chh/pore-release-transport-lean4}.
+The archived version is \texttt{v1.0.0}.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI Codex (GPT-6) contributed to formulating conjectures, developing
+mathematical arguments, writing Lean proofs and Python checks, preparing
+the TikZ plotting scripts and drafting and revising the text. The author
+accepts responsibility for the mathematics, references, code and
+presentation.
+
+\clearpage
+\singlespacing
+\begin{thebibliography}{00}
+
+\bibitem{bes}
+C. A. Barefoot, R. C. Entringer, L. A. Sz\'ekely,
+\href{https://doi.org/10.1016/S0166-218X(97)00068-1}{Extremal values
+for ratios of distances in trees}, \textit{Discrete Appl. Math.\/}
+\textbf{80} (1997) 37--56.
+
+\bibitem{buy}
+V. S. Buyarov, E. A. Rakhmanov,
+\href{https://doi.org/10.1070/SM1999v190n06ABEH000407}{Families of
+equilibrium measures in an external field on the real axis},
+\textit{Sb. Math.\/} \textbf{190} (1999) 791--802.
+
+\bibitem{kac}
+P. J. Fitzsimmons, J. Pitman,
+\href{https://doi.org/10.1016/S0304-4149(98)00081-7}{Kac's moment
+formula and the Feynman--Kac formula for additive functionals of
+a Markov process}, \textit{Stochastic Process. Appl.\/}
+\textbf{79} (1999) 117--134.
+
+\bibitem{gw}
+A. Georgakopoulos, S. Wagner,
+\href{https://doi.org/10.1002/jgt.22029}{Hitting times, cover cost,
+and the Wiener index of a tree},
+\textit{J. Graph Theory\/} \textbf{84} (2017) 311--326.
+
+\bibitem{guerin}
+T. Gu\'erin, M. Dolgushev, O. B\'enichou, R. Voituriez,
+\href{https://doi.org/10.1038/s42004-021-00591-2}{Universal kinetics
+of imperfect reactions in confinement},
+\textit{Commun. Chem.\/} \textbf{4} (2021) 157.
+
+\bibitem{horvath}
+\'A. P. Horv\'ath,
+\href{https://doi.org/10.1016/j.bulsci.2020.102841}{Potential theory
+and quadratic programming}, \textit{Bull. Sci. Math.\/}
+\textbf{160} (2020) 102841.
+
+\bibitem{hunter}
+J. J. Hunter,
+\href{https://doi.org/10.1016/j.laa.2018.08.032}{Kemeny's function
+for Markov chains and Markov renewal processes},
+\textit{Linear Algebra Appl.\/} \textbf{559} (2018) 54--72.
+
+\bibitem{le}
+T. Le, R. van der Burg, B. Heidergott, I. Lindner, A. Zocca,
+Random walks with traversal costs: Variance-aware performance
+analysis and network optimization,
+\href{https://arxiv.org/abs/2603.26414v2}{arXiv:2603.26414v2} (2026).
+
+\bibitem{li}
+Z. Li, J. Huang, L. Ye, Y. Lv, Z. Zhou, Y. Shen, Y. He, L. Jiang,
+\href{https://doi.org/10.1021/acsomega.0c04822}{Encapsulation of
+highly volatile fragrances in Y zeolites for sustained release:
+Experimental and theoretical studies}, \textit{ACS Omega\/}
+\textbf{5} (2020) 31925--31935.
+
+\bibitem{menon}
+L. Menon, Optimal heterogeneous diffusivity profiles for mean
+first-passage minimization,
+\href{https://arxiv.org/abs/2611.17470}{arXiv:2611.17470} (2026).
+
+\end{thebibliography}
+
+\end{document}

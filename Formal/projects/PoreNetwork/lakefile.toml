@@ -1,0 +1,13 @@
+name = "math_lottery"
+version = "0.1.0"
+defaultTargets = ["MathLottery"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MathLottery"
+srcDir = "lean"
+roots = ["SmokeTest.Defs", "SmokeTest.SanityCheck", "SmokeTest.Target", "SmokeTest.Proof", "ClebschSegre7Chiral.Defs", "ClebschSegre7Chiral.SanityCheck", "ClebschSegre7Chiral.Target", "ClebschSegre7Chiral.Proof", "U1Pow4MinimalFermions.Defs", "U1Pow4MinimalFermions.SanityCheck", "U1Pow4MinimalFermions.Target", "U1Pow4MinimalFermions.Proof", "TaperedMajoranaWeight.Defs", "TaperedMajoranaWeight.SanityCheck", "TaperedMajoranaWeight.Target", "TaperedMajoranaWeight.Proof", "SubcubicHuckelNullity.Defs", "SubcubicHuckelNullity.SanityCheck", "SubcubicHuckelNullity.Target", "SubcubicHuckelNullity.Proof", "PureMathNicheDiscovery.Defs", "PureMathNicheDiscovery.SanityCheck", "PureMathNicheDiscovery.Target", "PureMathNicheDiscovery.Proof", "DeepDiveExpansion.Defs", "DeepDiveExpansion.SanityCheck", "DeepDiveExpansion.Target", "DeepDiveExpansion.Proof", "DeepDiveExpansionFollowup1.Defs", "DeepDiveExpansionFollowup1.SanityCheck", "DeepDiveExpansionFollowup1.Target", "DeepDiveExpansionFollowup1.Proof", "DeepDiveExpansionFollowup2.Defs", "DeepDiveExpansionFollowup2.SanityCheck", "DeepDiveExpansionFollowup2.Target", "DeepDiveExpansionFollowup2.Proof", "DeepDiveExpansionFollowup3.Defs", "DeepDiveExpansionFollowup3.SanityCheck", "DeepDiveExpansionFollowup3.Target", "DeepDiveExpansionFollowup3.Proof", "DeepDiveExpansionFollowup4.Defs", "DeepDiveExpansionFollowup4.SanityCheck", "DeepDiveExpansionFollowup4.Target", "DeepDiveExpansionFollowup4.Proof", "DeepDiveExpansionFollowup5.Defs", "DeepDiveExpansionFollowup5.SanityCheck", "DeepDiveExpansionFollowup5.Target", "DeepDiveExpansionFollowup5.Proof", "DeepDiveExpansionFollowup6.Defs", "DeepDiveExpansionFollowup6.SanityCheck", "DeepDiveExpansionFollowup6.Target", "DeepDiveExpansionFollowup6.Proof", "DeepDiveExpansionFollowup7.Defs", "DeepDiveExpansionFollowup7.SanityCheck", "DeepDiveExpansionFollowup7.Target", "DeepDiveExpansionFollowup7.Proof", "DeepDiveExpansionFollowup8.Defs", "DeepDiveExpansionFollowup8.SanityCheck", "DeepDiveExpansionFollowup8.Target", "DeepDiveExpansionFollowup8.Proof", "DeepDiveExpansionFollowup9.Defs", "DeepDiveExpansionFollowup9.SanityCheck", "DeepDiveExpansionFollowup9.Target", "DeepDiveExpansionFollowup9.Proof", "DeepDiveExpansionFollowup10.Defs", "DeepDiveExpansionFollowup10.SanityCheck", "DeepDiveExpansionFollowup10.Target", "DeepDiveExpansionFollowup10.Proof", "PoreNetwork.Defs", "PoreNetwork.SanityCheck", "PoreNetwork.Target", "PoreNetwork.Proof"]

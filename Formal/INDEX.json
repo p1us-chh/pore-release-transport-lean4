@@ -1,0 +1,77 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "guard_lf": "7df474738070fb00f3b2f9d5a7ac3fe1c567fae7040201e2de4c1eded2357369",
+  "modules": [
+    {
+      "name": "PoreNetwork",
+      "project": "PoreNetwork",
+      "edition": "prior",
+      "proof_sha256": "62d7d94d81aa8344a2e8dc77defc206080a88b82682568832c198345ce914374",
+      "proof_lines": 558
+    },
+    {
+      "name": "PoreCriterion",
+      "project": "PoreCriterion",
+      "edition": "new",
+      "proof_sha256": "117b8570502ff789cae89c5539f4858309acde361be0a97d692cfe868907a502",
+      "proof_lines": 1071
+    },
+    {
+      "name": "PorePath",
+      "project": "PorePath",
+      "edition": "new",
+      "proof_sha256": "510118abdd73d92fac9b8f3b9a0bd93ff6ff81d07d51bc7f25bc3ffa31ca2045",
+      "proof_lines": 1117
+    },
+    {
+      "name": "PoreLimit",
+      "project": "PoreLimit",
+      "edition": "new",
+      "proof_sha256": "9a0add4ab0df2f7eec0a4bba538be9d33069310b6c241f01b40aacfdbbe110c0",
+      "proof_lines": 680
+    },
+    {
+      "name": "BoundaryBands",
+      "project": "BoundaryBands",
+      "edition": "new",
+      "proof_sha256": "cf74b480d1b22a322244847078e5fb53afe15d55fe0985907074cb404d251fe7",
+      "proof_lines": 614
+    },
+    {
+      "name": "SurfacePath",
+      "project": "SurfacePath",
+      "edition": "new",
+      "proof_sha256": "10a5eb7dcfc6267328970e703a310b36d1c64e6ebd5eb71642dfcb1caac18a6d",
+      "proof_lines": 1038
+    },
+    {
+      "name": "PoreReturn",
+      "project": "PoreReturn",
+      "edition": "extension",
+      "proof_sha256": "66ccb957390835ad4a444edf80282fce81e2a397fd581c16f520a1da65dc0ceb",
+      "proof_lines": 663
+    },
+    {
+      "name": "PoreNesting",
+      "project": "PoreNesting",
+      "edition": "extension",
+      "proof_sha256": "7783a371978e0f0b27b0db8d5fcf24e2f2f3099d856bbcb6e7de4fad7b28b099",
+      "proof_lines": 674
+    },
+    {
+      "name": "TreeBroom",
+      "project": "TreeBroom",
+      "edition": "extension",
+      "proof_sha256": "f8f081b0ef6c67f2b1027644aa5946a47124413e7747f770a61bbde2338c4165",
+      "proof_lines": 870
+    },
+    {
+      "name": "TreeRelease",
+      "project": "TreeRelease",
+      "edition": "extension",
+      "proof_sha256": "efcbab2cfe907f50d95f8891364caf04119cb1a927ab2d53b0de8dd0488151bc",
+      "proof_lines": 1095
+    }
+  ],
+  "dependencies": []
+}

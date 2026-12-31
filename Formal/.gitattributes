@@ -1,0 +1,2 @@
+# Retain raw bytes and the line endings covered by the locks.
+* -text

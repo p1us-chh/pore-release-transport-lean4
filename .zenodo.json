@@ -1,0 +1,25 @@
+{
+  "title": "Variance-Optimal Reversible Adsorption in Pore Networks (Lean 4 proofs and reproducibility package)",
+  "description": "The software supports variance minimization for reversible adsorption in weighted networks. It includes 10 primary Lean targets, Python checks and the manuscript. The materials cover the optimality criterion for uniform allocation, tree bounds, path localization, changes in the active set and fixed absorbing boundaries. The MIT license covers the original software. The manuscript, figures and third-party materials retain their respective rights.",
+  "creators": [
+    {
+      "name": "Chen, Haohe",
+      "orcid": "0009-0007-5511-6050",
+      "affiliation": "Independent Researcher, Shanghai 200336, China"
+    }
+  ],
+  "version": "v1.0.0",
+  "access_right": "open",
+  "upload_type": "software",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "pore networks",
+    "reversible adsorption",
+    "first-passage times",
+    "variance minimization",
+    "weighted graphs"
+  ]
+}

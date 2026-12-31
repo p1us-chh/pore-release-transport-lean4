@@ -1,0 +1,13 @@
+build/
+.lake/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db
